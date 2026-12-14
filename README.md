@@ -94,3 +94,11 @@ Main), así que Android la tumbaba con `NetworkOnMainThreadException` antes de l
 navegador. Ahora `start()` y `poll()` corren en `Dispatchers.IO`. versionCode 32.
 
 - SHA-256: `a2ddd572efaf9dc9fa84d34e246bb9e7af06dba3b3eab079e8d315d1fa7de076`
+
+## v0.3.11-wb4 — login persistente y diagnóstico (14 dic 2026)
+
+- El login pendiente (state + deadline) se guarda en SharedPreferences: si ColorOS mata la app
+  mientras estas en el navegador, al volver a abrir el proveedor WorkBuddy el polling se reanuda solo.
+- La linea de estado muestra el codigo del servidor mientras espera (p. ej. `11217 login ing...`).
+- versionCode 33.
+- SHA-256: `1194e2a2aa670cf340872b5ba201fc7476f2a9dc373bbfb2279914d2b28b6409`
