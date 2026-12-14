@@ -65,3 +65,24 @@ Agrega **WorkBuddy** como proveedor nativo en la app (aparece en la lista de pro
 - **Firma:** la misma llave debug de los builds anteriores (misma app id, versionCode 30).
 - **No probado contra el upstream en vivo desde aquí** (sin token en el sandbox); sí verificado el
   APK (firma v2, motor empaquetado con el parche).
+
+## v0.3.11-wb2 — botón "Iniciar sesión con WorkBuddy" dentro de la app (14 dic 2026)
+
+Ya no hace falta la PC para sacar el token: el proveedor WorkBuddy trae un botón
+**使用 WorkBuddy 账号登录 / Sign in with WorkBuddy** que hace el mismo flujo de login del
+plugin oficial (`dsh-connect-workbuddy`):
+
+1. `POST https://www.workbuddy.ai/v2/plugin/auth/state?platform=workbuddy` → `state` + `authUrl`
+2. Abre `authUrl` en el navegador del teléfono (Custom Tab). Ahí entra el login de Google/WorkBuddy.
+3. Sondea `GET /v2/plugin/auth/token?state=...` cada 2 s (hasta 10 min) hasta que llega el `accessToken`.
+4. `GET /v2/plugin/account` para el `uid` (con el `sub` del JWT como respaldo).
+5. Rellena solo el campo API Key con el `accessToken` y la fila `X-User-Id` con el `uid`; solo toca **Guardar**.
+
+Archivos nuevos/tocados: `core/provider/WorkBuddyLogin.kt` (nuevo), `feature/settings/ProvidersUi.kt`,
+`res/values{,-en}/strings.xml`, `app/build.gradle.kts` (versionCode 31, versionName 0.3.11-wb2).
+
+- Firma: misma llave debug (instala encima de wb1 sin desinstalar).
+- SHA-256: `35cdd78003ea6adf951c4890d506886c8db15c322bdc37cded6a7619155bd475`
+- Probado desde el sandbox: el endpoint `auth/state` responde `code 0` con `state` y `authUrl`; el
+  poll responde `11217 login ing...` mientras no hay login. El login completo con Google no se puede
+  probar aquí (requiere tu cuenta en el navegador).
