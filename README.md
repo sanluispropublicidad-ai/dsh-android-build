@@ -46,6 +46,7 @@ devuelve un objeto y no un arreglo; se acepta ambas formas. Ver `fetch-locked.pa
 
 - No se probó en un dispositivo real: aquí no hay Android. Compila, firma y pasa `apksigner verify`.
 - Código fuente: https://github.com/jackwener/DSH-Android — licencia **AGPL-3.0**.
+  Código con los cambios de estos builds (Command Code + WorkBuddy): https://github.com/sanluispropublicidad-ai/dsh-android
   Este repo solo distribuye el binario compilado y las notas de build.
 
 ## v0.3.11-wb1 — proveedor WorkBuddy (14 dic 2026)
