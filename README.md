@@ -86,3 +86,11 @@ Archivos nuevos/tocados: `core/provider/WorkBuddyLogin.kt` (nuevo), `feature/set
 - Probado desde el sandbox: el endpoint `auth/state` responde `code 0` con `state` y `authUrl`; el
   poll responde `11217 login ing...` mientras no hay login. El login completo con Google no se puede
   probar aquí (requiere tu cuenta en el navegador).
+
+## v0.3.11-wb3 — arreglo: el botón de login no abría el navegador (14 dic 2026)
+
+`WorkBuddyLogin.start()` hacía la llamada HTTP en el hilo principal (el `scope.launch` de Compose usa
+Main), así que Android la tumbaba con `NetworkOnMainThreadException` antes de llegar a abrir el
+navegador. Ahora `start()` y `poll()` corren en `Dispatchers.IO`. versionCode 32.
+
+- SHA-256: `a2ddd572efaf9dc9fa84d34e246bb9e7af06dba3b3eab079e8d315d1fa7de076`
