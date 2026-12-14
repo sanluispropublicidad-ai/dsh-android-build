@@ -102,3 +102,23 @@ navegador. Ahora `start()` y `poll()` corren en `Dispatchers.IO`. versionCode 32
 - La linea de estado muestra el codigo del servidor mientras espera (p. ej. `11217 login ing...`).
 - versionCode 33.
 - SHA-256: `1194e2a2aa670cf340872b5ba201fc7476f2a9dc373bbfb2279914d2b28b6409`
+
+## v0.3.11-cc1 — proveedor Command Code (14 dic 2026)
+
+Agrega **Command Code** (suscripción Go / GOAT / Pro / Max) como proveedor del motor:
+
+- **Motor (plugin `dsh-commandcode` 0.3.0 vendorizado, MIT):** registra la ruta `commandcode` y
+  manda todo por el gateway de la CLI `POST /alpha/generate` (la API estilo OpenAI responde
+  `403 upgrade_required` en plan Go). El plugin lee la key de `COMMANDCODE_API_KEY` /
+  `COMMAND_CODE_API_KEY`; la app la pasa desde SecretStore o desde la key incrustada en el build
+  (`BuildConfig.COMMANDCODE_KEY`, propiedad Gradle `dsh.commandCodeKey` / env `DSH_COMMANDCODE_KEY`).
+- **Catálogo completo:** se listan los **115 modelos** del listado en vivo, no solo los del plan.
+  Los que requieren plan superior aparecen con sufijo `(GOAT+)`, `(Pro+)` o `(Max)`; los modelos que
+  el catálogo de la CLI aún no conoce también entran.
+- **App (Kotlin):** tarjeta **Command Code** en Ajustes (pegar API key o iniciar sesión con el
+  navegador por callback loopback, igual que la CLI), `CommandCode.kt` y envío de la key al
+  entorno del motor (`EngineManager`).
+- **Probado en vivo desde el sandbox** con una key real de plan Go: `whoami`, `/alpha/generate`
+  (`pong`) y el listado de 115 modelos en el motor (6/6 checks).
+- versionCode 34, versionName `0.3.11-cc1`.
+- SHA-256: `d436b896ed206d5a0969f73d4e5876ddf51babc5392af299f188b967136c99ef`
