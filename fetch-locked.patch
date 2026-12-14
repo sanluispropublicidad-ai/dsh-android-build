@@ -1,0 +1,15 @@
+diff --git a/js/scripts/fetch-locked.mjs b/js/scripts/fetch-locked.mjs
+index d444abb..53016cd 100644
+--- a/js/scripts/fetch-locked.mjs
++++ b/js/scripts/fetch-locked.mjs
+@@ -23,7 +23,9 @@ try {
+       continue
+     }
+     const out = execFileSync('npm', ['pack', `${name}@${entry.version}`, '--json', '--pack-destination', tmp, '--loglevel=error'], { encoding: 'utf8' })
+-    const file = join(tmp, JSON.parse(out)[0].filename)
++    const parsed = JSON.parse(out)
++    const rec = Array.isArray(parsed) ? parsed[0] : parsed[name]
++    const file = join(tmp, rec.filename)
+     const [algo, expected] = entry.integrity.split('-')
+     const actual = createHash(algo).update(readFileSync(file)).digest('base64')
+     if (actual !== expected) throw new Error(`${name}@${entry.version}: integrity mismatch (lock ${expected}, got ${actual})`)
