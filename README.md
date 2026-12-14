@@ -47,3 +47,21 @@ devuelve un objeto y no un arreglo; se acepta ambas formas. Ver `fetch-locked.pa
 - No se probó en un dispositivo real: aquí no hay Android. Compila, firma y pasa `apksigner verify`.
 - Código fuente: https://github.com/jackwener/DSH-Android — licencia **AGPL-3.0**.
   Este repo solo distribuye el binario compilado y las notas de build.
+
+## v0.3.11-wb1 — proveedor WorkBuddy (14 dic 2026)
+
+Agrega **WorkBuddy** como proveedor nativo en la app (aparece en la lista de proveedores):
+
+- **Motor (parche 26 a llm-service-lite):** para `workbuddy.ai` aplica la transformación del canal
+  (system neutral, instrucciones reales movidas a un mensaje `user`, historial assistant con cabeza
+  neutral) y agrega los 20 headers de atribución/conversación que exige el gate 11128.
+- **App (Kotlin):** preset `WorkBuddy` con roster de modelos; la prueba de conexión
+  (`ModelVerify.kt`) hace la misma transformación y manda los mismos headers; la lista de modelos
+  sale del preset (no de `/models`, que WorkBuddy no expone).
+- **Uso:** Ajustes → 模型服务 → agregar proveedor → **WorkBuddy**. En API Key pega el
+  `accessToken` de tu sesión; en el header `X-User-Id` (ya viene prellenado el nombre) pega tu `uid`.
+  En Windows: `$env:WB_API_KEY` y `$env:WB_WB_UID` (o `auth.accessToken` / `account.uid` en
+  `~/.dsh/workbuddy-vault/<region>/<accountId>.json`).
+- **Firma:** la misma llave debug de los builds anteriores (misma app id, versionCode 30).
+- **No probado contra el upstream en vivo desde aquí** (sin token en el sandbox); sí verificado el
+  APK (firma v2, motor empaquetado con el parche).
